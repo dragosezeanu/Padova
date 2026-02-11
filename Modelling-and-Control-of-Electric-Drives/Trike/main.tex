@@ -1,0 +1,1307 @@
+\documentclass[11pt]{article}
+
+\usepackage{attachfile2}
+% -------------------------------------------------------------------------------- %
+
+% *** LANGUAGE ***
+%\usepackage[italian]{babel}
+%\usepackage[applemac]{inputenc}
+
+
+
+% *** PAGE LAYOUT ***
+\usepackage{geometry}    
+\usepackage{pdfpages}
+\usepackage{fontawesome5} % provides \faVideo
+% or: \usepackage{fontawesome}
+
+%\geometry{a4paper}                   
+%\geometry{landscape}                % Activate for for rotated page geometry
+%\usepackage[parfill]{parskip}       % Activate to begin paragraphs with an empty line rather than an indent
+
+\geometry{a4paper,tmargin=2cm,bmargin=2cm,lmargin=2.5cm,rmargin=2.5cm}
+
+% *** DEFAULT FONT SELECTION ***
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{multicol}
+
+
+\renewcommand*\familydefault{\sfdefault} %	Only if the base font of the document is to be sans serif
+
+% *** GRAPHICS *** 
+\usepackage{graphicx}
+\usepackage{xcolor}
+%%%
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+%%
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}	%	compatibility
+\pgfplotsset{plot coordinates/math parser=false}	%	disable math parsing to allow using text coords
+\pgfplotsset{ grid style = {	%	set dotted grid	
+    loosely dotted,
+    line cap = round,
+    black,
+    line width = 0.5pt
+  }
+}
+%%
+\usepackage[caption=false, font=footnotesize]{subfig} 
+%%
+\usepackage{float}
+%\usepackage{fixltx2e}
+%\usepackage{stfloats}
+
+\usepackage{graphicx}
+
+% *** AMS MATH ***
+\usepackage{amsmath, amsfonts, amssymb}
+
+% *** ADDITIONAL MATH ***
+\usepackage{empheq}
+
+% *** ADDITIONAL SYMBOLS ***
+\usepackage{mathabx}
+
+% *** TABLES ***
+\usepackage{booktabs,topcapt}
+\usepackage{multirow}
+	
+% *** TEXT FORMATTING *** 
+\usepackage[bottom]{footmisc}	%	force the footnote to move at page bottom
+
+% *** TITLE FORMATTING ***
+%\usepackage{titlesec}
+%\titleformat{\section}[block]{\normalfont\Large\bfseries}{Exercise \thesection:}{0.5em}{}
+
+% *** LISTS ***
+\usepackage[shortlabels]{enumitem}
+
+% *** LINE SPACING ***
+\usepackage{setspace}
+
+% *** PAGE NUMBERING ***
+\usepackage{lastpage}
+
+% *** SI UNITS ***
+\usepackage{siunitx}
+
+% *** BIBLIO CITATIONS FORMATTING ***
+\usepackage{cite}
+
+% *** MATLAB CODE, URLs, ETC. ***
+%\usepackage{listings}
+%\usepackage[numbered,framed]{mcode}
+%%\usepackage{url}
+
+\usepackage{bigfoot} % to allow verbatim in footnote
+\usepackage[numbered,framed]{matlab-prettifier}
+
+%	defaults for Matlab listings
+\lstset{
+backgroundcolor=\color[RGB]{247,247,247},
+style=Matlab-editor,
+basicstyle=\mlttfamily\scriptsize,
+morekeywords={matlab2tikz},
+keywordstyle=\color{blue},%
+morekeywords=[2]{1}, %
+morekeywords={function},
+keywordstyle=[2]{\color{black}},
+identifierstyle=\color{black},%
+%stringstyle=\color{mylilas},
+%commentstyle=\color{green},%
+showstringspaces=false,%
+numbers=left,%
+numberstyle={\scriptsize \color[RGB]{147,147,147}},% size of the numbers
+numbersep=7pt, % this defines how far the numbers are from the text
+aboveskip=16pt,
+belowskip=16pt
+}
+
+%	used for Matlab outputs
+\usepackage{verbatim}
+
+\makeatletter
+\def\verbatim@font{\ttfamily\scriptsize}	%	change verbatim font type and size
+\makeatother
+
+
+% *** OTHER PACKAGES ***
+%\usepackage{rotating}
+%\usepackage{empheq}
+\usepackage{printlen}
+\usepackage{tcolorbox}
+
+% *** FILE IMPORTING ***
+\usepackage{import}
+
+% *** EXTRA COMMANDS DEFINITIONS ***
+
+%	command for bold symbols in math mode
+\DeclareRobustCommand{\vect}[1]{ \boldsymbol{#1} }
+
+%	trick to avoid footnote splitting on multiple pages
+\interfootnotelinepenalty=10000
+
+
+% -------------------------------------------------------------------------------- %
+
+
+
+ 
+
+%\date{}	%	Activate to display a given date or no date
+
+% -------------------------------------------------------------------------------- %
+
+\usepackage{fancyhdr}
+\usepackage{hyperref} 
+\usepackage{pifont}            % for \ding commands
+\newcommand{\warn}{\ding{115}}  % 115 = black-triangle-exclamation
+
+\lhead{} 
+\chead{}
+\rhead{}
+\lfoot{} %\lfoot{\scriptsize R. Antonello }
+\cfoot{\textit{\scriptsize University of Padova}} 
+\rfoot{ \scriptsize \thepage/\pageref{LastPage} }  
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% -------------------------------------------------------------------------------- %
+
+%\newtheorem{mythm}{\textbf{Theorem}}
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+
+  % Logo universitate
+  \includegraphics[width=0.45\textwidth]{pictures/unipd_logo.png}
+  \vspace{1.0cm}
+
+  % Numele universității și facultatea/departamentul
+  {\Large Università degli Studi di Padova \par}
+  {\large Modeling and Control of Electric Drives:\\ Control Systems Engineering Masters Program\par}
+  \vspace{5cm}
+
+  % Titlul tezei
+  {\huge\bfseries Steering of a Ground Vehicle Trike Model\par}
+  \vspace{8.0cm}
+
+
+  % Informațiile studentului
+  {\large \textit{Prof. Nicola Bianchi}\par}
+  {\large \textbf{Project Participants}: Lum Borovci, Jan Luca Michael Cordes,\\ Lilit Yerknapeshyan, Dragos Alexandru Ezeanu\\\par}
+  \vspace{1.5cm}
+
+  \vfill
+
+  % Localitatea
+  Padova, 15/01/2026  
+\end{titlepage}
+
+				%	print title
+\pagestyle{fancy} 		%	set page style
+\setcounter{page}{1}	%	set page number counter
+\onehalfspacing 		%	alternatives: \singlespacing, \doublespacing, \setstretch{1.1}
+
+%	SIunitx config params
+\sisetup{
+math-rm=\mathrm, 
+text-rm=\rmfamily
+}
+
+% -------------------------------------------------------------------------------- %
+
+% -------------------------------------------------------------------------------- %
+
+\newpage
+
+\tableofcontents
+
+
+
+
+\newpage
+\section{Introduction}
+
+This Laboratory Project sought the design and implementation of steering control and obstacle avoidance in a planar surface for a Ground Vehicle model of a \textit{"Trike"} i.e. a miniature car with two front driven wheels and a coasting, free wheel in the back.\\ 
+
+To the realization of this project, the work done can be categorized in three main phases:
+
+\begin{enumerate}
+    \item \label{Circuit and Struct Design}\textbf{Circuit and Structural Design of the Vehicle:} Involved designing and simulating the Power Electronics side energizing the motors together with recording basic physical dimensions to manage the space onboard in the vehicle (which we call the \textit{hub} of the vehicle). The two front wheels are driven by FIT0450 DC Motors with mounted rotary encoders and the rear wheel maintains a triangular base of equilibrium together with physically enabling steering control by driving only the two front wheels. Circuit Simulations were done on the \textit{TinkerCAD, ArduinoIDE} and \textit{LTSpice} environments, whereas the Structural Design was done in \textit{Onshape}. This phase created the ground basics of the project and ensured a safe and efficient implementation phase.
+    \item \textbf{Trike Control Design:} This phase involved further adjustments and additions to the simulation environments in the previous phase in order to create a prototype algorithm for motor control using a PID regulator with additional features such as Anti-Windup Integration. A preliminary controller tuning was done in this phase to achieve desired performance (perfect and fast set-point tracking of the motor speed) on the simulated environments.
+    \item \textbf{Validation:} In this phase we tested the created program on the trike. First each functionality was tested separately, meaning the sensor inputs, motor control, etc. were validate and then the application as a whole was tested.
+\end{enumerate}
+
+The writing of this report paper will also be separated according to these three phases.
+
+
+\section{Circuit and Structural Design of the Vehicle}
+
+\subsection{Circuit / Power Electronics Design}
+
+The Power Electronics design of this project was made with the typical voltage sourcing of the DC Motors using the well-known technique of Pulse-Width Modulation (PWM) and an H-Bridge implemented in an L298N Integrated Circuit.
+
+\vspace{5mm} 
+\noindent Both motors were powered by a single 12V Lithium-Ion Battery whose voltage is modulated using PWM implemented in an Arduino Uno R4 Microcontroller, and is then fed to the motors. The motor encoders, in turn, are powered by the 5VDC Power pin of the Arduino $\mu C$ and send rotor position data to the $\mu C$. The Arduino is interfaced at several points of the circuit for Input/Output transmission and, as will be seen in later phases, control algorithm deployment. An Illustrative schematic for Motor Control is provided in Figure \ref{fig:tinkerCAD implementation} and its accompanying Schematic can be found in Subsection \ref{ss:motor-control-schematic}  of the Appendix.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=1\linewidth]{0. Media - Circuit Design/Copy of Lumi- PI Motor Control.png}}
+    
+    
+
+    \caption{Illustrative Circuit Implementation for the Motor Control done in \textit{TinkerCAD}}
+    \label{fig:tinkerCAD implementation}
+\end{figure}
+
+
+\vspace{5mm}
+\noindent For completeness, the working principles of PWM, the rotary encoders and the software-side enabling the circuit to function are briefly reported in the following Subsections.
+
+\subsubsection{The H-Bridge for Motor Control}
+\label{ss: The H-Bridge for Motor Control}
+
+The H-Bridge is an electronic circuit that changes the polarity of a modulated voltage source to achieve several operating modes in a load (motor). It is typically realized using a pair of MOSFETs (or other devices realizing switching behavior) on each side (4 total MOSFETs from both sides), where each side forms a "leg" of the circuit. Both midpoints (between the transistor pair) of the legs are connected to the Motor to be driven, typically represented with the motor symbol or simply an inductive element. In our implementation, the L298N element allows for two simultaneous H-bridges to control the polarity (i.e. operation mode) of two DC Motors. Each side of the IC has a set of terminals for driving each of the Motors A and B, where one side has the order of terminals inverted from the other. The L298N terminals, displayed in Figure \ref{fig:L298N Pinout}, are reported below. Their corresponding parameter names, later to be used in the code and the definition of the operating modes, are written in \textbf{[boldface]}:
+
+\begin{itemize}
+    \item \texttt{$+12V$} - Receives the Voltage Supply of Motors A and B, and is connected to the ends of a 12 V (can also use a 9V) battery.
+    \item \textbf{[GND]} - Serve as Ground for the H-Bridge and link a bleeder resistor in case of high-energy surge.
+    \item \textbf{[Input1, 2, ENABLE A]}, \textbf{[Input3, 4 ENABLE B]} - Receives a pair of two Logical inputs which, together with the Enable Pin, create the logical states for each operating mode of Motor A and B
+    \item \textbf{[OUT1,2]}, \textbf{[OUT3,4]}  - Output pairs of each H-Bridge which connect to the terminals of Motors 1 and 2, sending the modulated voltage signal with a desired logical state, specific to the requested operating mode of the motor 
+    \item \textbf{[ENABLE A,B]} - Receives a digitally implemented PWM signal from the $\mu C$ to enable or disable Output Terminals \textbf{[OUT1,2]} of Motor A or \textbf{[OUT3,4]} of Motor B. In our implementation, the Enable Pins are always High and we implement PWM using the Input Pins instead.
+    \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\linewidth]{0. Media - Circuit Design/L298N-pinout.jpg}}
+    
+    
+
+    \caption{Terminals of the L298N IC}
+    \label{fig:L298N Pinout}
+\end{figure}
+    
+
+\noindent For either Enable Signal \textbf{EN=1/HIGH}, combinations of the Input pairs drive the corresponding outputs and allow for achieving three Motor Operating Modes. Each mode's Electrical Dynamic is described below and portrayed in the Schematic of Figure \ref{fig: H-Bridge Electrical Dynamic}:
+
+
+\begin{itemize}
+    \item \textbf{Forward / Reverse Drive} - When driven Forward, the Motor sees $V_{\text{a}} \approx V_{cc} - i(R_{\text{DS,High-Side}} + R_{\text{DS,Low-Side}})$ across its terminals with a drop approximately equal to $1.5[V]$ across the two MOSFETs Q1 and Q4. The current and speed of the motor steadily reach their nominal values. In the Reverse case, the polarity of the terminals is inverted through the Q3 to Q2 active current Path, and the same dynamic is present, with inverted signs.
+    \item[\warn]Note that, based on whether we start operating the Motor with Forward or Reverse drive, the following modes' direction (forward/reverse Braking or Coasting) will be determined from the initial operating condition. Moreover, \textit{the duration of how long the initial modes are active determines the buildup of electromotive force in the inductive components of the motor}. This in turn, determines how much \textit{back-emf} $E$ will be present from the instant of switching to a different operating mode, which will play a big role in the dynamics of the following operating modes. 
+    
+    
+    \item \textbf{Brake to $V_{cc}$ / Brake to GND} - The dynamic of both these modes is the same with the only difference being in the current loop active in the circuit implementation. For the first - also known as \textit{High-Side Brake} -  we have an upper current loop between MOSFETs Q1 and Q3 and the Motor, and for the second - also known as \textit{Low-Side Brake} -  we have the same loop contour in the lower part of the H-Bridge, between Q2 and Q4. In both cases, the Motor terminals are shorted between each-other since they sit at the same Voltage Level ($V_{\text{OUT1}}=V_{\text{OUT2}}$ are at either $V_{cc}$ or $V_{\text{GND}}$, making $V_a\approx 0$), and looking at the Motor Equation:
+    \begin{align}
+    V_{\text{a}} &= R\,i + L\,\frac{di}{dt} + E &
+    E &= K\Phi\,\omega_m\, &
+    \tau_{em} &= K\Phi\,i .
+    \end{align}
+
+With terminals shorted, the inductive voltage $V_L$ present in the motor terminals will look like:
+\begin{align}
+V_{\text{a}} \approx 0 \quad\Rightarrow\quad
+V_L = L\,\frac{di}{dt}=-(R\,i+E) \quad\Rightarrow\quad \frac{di}{dt}=-\frac{(R\,i+E)}{L} .
+\end{align}
+
+\begin{itemize}
+\item $V_L$ is a function of the motor speed and the current, therefore the initial speed and the current magnitude with its rate of decay when braking starts determine how fast the motor stops.
+  \item While $\omega_m \neq 0$, the back-emf $E=K\Phi\omega_m$ drives current through the shorted loop in an attempt to maintain the same current direction as was present in the Driving Mode. The polarity of $E$ is opposite to the flow of this current, therefore producing an opposing torque to the one created in either of the Driving Modes.
+  \item This opposing torque $\tau_{opp} = K\Phi i = (Ei)/(\omega_m)$ is what stops (i.e. brakes) the motor quickly.
+\end{itemize}
+\end{itemize}
+
+\noindent And finally, when \textbf{EN = 0/LOW}, both output terminals of the H-Bridge are set to Hi-Z (High-Impedance),  and for any Input Values, the transistors Q1 up to Q4 are turned off. This gives the remaining Operating Mode:
+
+\begin{itemize}
+    \item \textbf{Coast} - The only dynamic present in Coast mode is that of discharge of residual back-emf through the freewheeling diodes of either Q2 to Q3 ($V_{GND}$ to $V_{cc}$) or Q4 to Q1 ($V_{cc}$ to $V_{GND}$), whether we have switched from Forward or Reverse Driving Modes respectively. Note that jumping to Coast from Braking or vice-versa is also possible since their current directions across the motor terminals coincide.\\
+
+After switching to coast, the back-emf attempts to maintain the previous current flow, which forward-biases
+one upper diode and one lower diode (the pair consistent with the current flow), \emph{clamping} the terminals of the motor as follows:
+\begin{align}
+V_{\text{OUT1}}\approx -V_{F} - V_{\text{GND}},\qquad
+V_{\text{OUT2}}\approx V_{CC} + V_F \quad
+(\text{or vice versa}).
+\end{align}
+
+
+Thus, for both polarities (and assuming $V_{\text{GND}} \approx 0$ without loss of generality), the voltage across the motor is:
+\begin{align}
+V_a = V_{\text{OUT1}} - V_{\text{OUT2}} = \pm\!\big(V_{cc}-2V_F\big). 
+\end{align}
+
+Rewriting the Motor equation in (1) as an expression for the current rate of change allows us to draw some remarks:
+
+\begin{equation} \frac{di}{dt}=\frac{(V_a - R\,i - E)}{L}
+\label{eq: Motor Equation for Coast}
+\end{equation}
+
+
+\begin{itemize}
+  \item Increasing $V_a$ (By typically increasing $V_{cc}$) gives a \emph{larger} $\left|\tfrac{di}{dt}\right|$ than the one seen in (1) for Braking Mode, so current decays quickly to zero.
+  \item Once $i\!\to\!0$, torque $\tau_{opp}=K\Phi\!\to\!0$ and the rotor \emph{free-wheels}: no opposing torque means only mechanical friction contributes to stopping the motor.
+\end{itemize}
+    
+\end{itemize}
+
+\noindent A Truth Table summarizing these modes and the Enable / Input combinations to achieve them is reported below:
+
+% Requires \usepackage{booktabs}
+\begin{table}[h]
+  \centering
+  \caption{H-bridge truth table (L298N; \textbf{EN=1}).}
+  \label{tab:hbridge_truth}
+  \begin{tabular}{ccccl}
+    \toprule
+    \textbf{Input 1} & \textbf{Input 2} & \textbf{OUT1} & \textbf{OUT2} & \textbf{Mode (DC motor)} \\
+    \midrule
+    1 & 0 & H & L & Forward Drive (UL+BR diagonal ON) \\
+    0 & 1 & L & H & Reverse Drive (UR+BL diagonal ON) \\
+    1 & 1 & H & H & Brake to $V_{cc}$ (high-side short) \\
+    0 & 0 & L & L & Brake to GND (low-side short) \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{5mm}
+  
+  \footnotesize\emph{Note: With \textbf{EN=0} the outputs are Hi-Z'd $\Rightarrow$ Coast Mode, independent of IN1/IN2.\\
+  \noindent UL: Upper Left, BR: Bottom Right, UR: Upper Right, BL: Bottom Left}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=1\linewidth]{0. Media - Circuit Design/H-Bridge Draft Schematic.jpg}}
+    
+    
+    \caption{MOSFET H-Bridge Electrical Dynamic with Forward and Reverse Drive Modes - the High-Side Brake Mode is labeled with a \color{cyan} Blue 2' \color{black} inside the H-Bridge Loop. A pull-down resistor at the bottom protects from short circuits.}
+    \label{fig: H-Bridge Electrical Dynamic}
+\end{figure}
+    
+
+
+\noindent \textbf{Two Important Remarks on H-Bridge Operation:}\\
+
+\noindent \warn The H-Bridge Electrical Dynamic described above and illustrated in Figure \ref{fig: H-Bridge Electrical Dynamic} refers to a MOSFET H-Bridge implementation. The full Electronic implementation in the L298N IC is slightly different, using Logic Gates for the terminal logic and BJTs in place of each MOSFET Q1 to Q4, per H-bridge. This implementation is shown in Figure \ref{fig: BJT Implementation of the H-Bridge}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.65\linewidth]{0. Media - Circuit Design/L298N-Schematic.png}}
+    
+    
+    \caption{BJT \& Logic Gate Implementation of the H-Bridges inside the L298N IC: \textit{Courtesy of STMicroelectronics}}
+    \label{fig: BJT Implementation of the H-Bridge}
+\end{figure}
+
+\noindent \warn \textbf{Operating Modes to Avoid}: Even though these modes cannot be invoked from the user-side since no Input/Enable combination can achieve them, it is an important note of electronic design of the H-Bridge to never allow the following transistor states:
+
+\begin{itemize}
+    \item \{Q1, Q2 ON\} or \{Q3, Q4 ON\} - either of these combinations creates a $V_{cc}$-to-ground short, completely bypassing the motor. This state can damage the H-bridge and should be avoided. Typically, a pull-down resistor is placed at the Common Source of Q2 and Q4 to protect against such a short, as can be seen in the bottom of either circuits in Figure \ref{fig: H-Bridge Electrical Dynamic}.
+\end{itemize}
+
+\subsubsection{Pulse-Width Modulation (PWM)}
+
+\label{ss: PWM}
+
+The most popular form of input signal modulation in Power Electronics, PWM utilizes fast on-and-off switching of a source to regulate its average value fed into the circuit i.e. enables sending variable power to a load, which is required in almost all real applications. In the case of driving a Motor, not using any modulation techniques limits us to having the motor driven at $12[V]$ forward, $-12[V]$ backward, both at full speed, or coasting at $0[V]$, with no degree of speed control.\\
+
+\noindent PWM can be implemented either electronically or digitally, and the Arduino $\mu C$ provides the latter implementation which we use. In either case, a simple way to tune how much we modulate a signal of period $T$ appears with some simple mathematics, by means of the \textit{Duty Cycle}: 
+$$D = t_{ON}/T \in [0,1]$$ 
+
+\noindent Where, for a square-wave-like signal \( f(t) \) with period \( T \),
+a high level \( y_{\max} \), a low level \( y_{\min} \), and a constant duty cycle
+\( D \in [0,1] \), the average value of the waveform over one period is:
+
+\begin{equation}
+    \bar{y} = \frac{1}{T} \int_{0}^{T} f(t)\, dt .
+\end{equation}
+
+\noindent Since the signal assumes the value \( y_{\max} \) over the interval 
+\( 0 < t < D T \) and the value \( y_{\min} \) over the remaining interval 
+\( D T < t < T \), the integral can be split as:
+
+\begin{equation}
+    \bar{y}
+    = \frac{1}{T} \left(
+        \int_{0}^{D T} y_{\max}\, dt
+        + \int_{D T}^{T} y_{\min}\, dt
+      \right).
+\end{equation}
+
+\noindent Evaluating the two integrals yields:
+\begin{align}
+    \bar{y}
+    &= \frac{1}{T}
+       \left( D T\, y_{\max}
+       + (T - D T)\, y_{\min} \right) \\
+    &= D\, y_{\max} + (1-D)\, y_{\min}.
+\end{align}
+
+\noindent A common special case occurs when the low level is zero
+(\( y_{\min} = 0 \)), leading to the simplified expression
+\begin{equation}
+    \bar{y} = D\, y_{\max}.
+\end{equation}
+
+\noindent Thus, the average value of a PWM signal is directly proportional to the duty
+cycle \( D \), which enables effective control of the average voltage---and
+consequently torque and speed---applied to a DC motor by modulating \( D \). Referring to the Operating Modes presented in Subsection \ref{ss: The H-Bridge for Motor Control} of the H-Bridge, we investigate a relationship between the Motor Speed and the Duty Cycle. For the DC Motor Model that we use:
+\begin{align}
+V_a &= R\,i + L\,\frac{di}{dt} + (K\Phi)\,\omega_m \qquad \tau_{em} = (K\Phi)\,i .
+\end{align}
+
+\noindent Over an arbitrary period $T$, the average value of the inductive term $L\frac{di}{dt}$ zeroes out:
+
+\begin{equation}
+\frac{1}{T_s}\int_{t}^{t+T} L\,\frac{di}{dt}\,dt
+\;=\; \frac{L}{T}\,\big[i(t+T)-i(t)\big]
+\;=\; 0
+\end{equation}
+\vspace{0.7mm}
+
+\noindent Since the current is periodic over $T$ ($i(t+T)=i(t),\forall t$). Therefore when the PWM frequency is high compared to the mechanical dynamics, the rotor speed becomes a function of only the \emph{average} terminal voltage:
+\begin{equation}
+\ \omega_m \;\approx\; \dfrac{\overline{V_a}-R\,\bar i}{K\Phi}\  \quad \text{(Steady State)}.
+\end{equation}
+
+\noindent With duty cycle $D\in[0,1]$,
+\begin{equation}
+\ \overline{V_a} \;=\; D\,V_{\text{on}} + (1-D)\,V_{\text{off}}\  .
+\end{equation}
+
+% Drive <-> Brake (same-level short)
+\paragraph{PWM in Drive-to-Brake (High/Low-Side Short).}
+When switching to Brake, the terminals are shorted, so $V_{\text{off}}\!\approx 0$.
+Let $D_{\text{drive}}$ be the fraction of the PWM period spent in the \emph{drive} state.
+Then
+\begin{equation}
+\overline{V_a} \approx D_{\text{drive}}\,V_{cc}
+\;\Rightarrow\;
+\omega_m \approx \frac{D_{\text{drive}}\,V_{cc}-R\,\bar i}{K\Phi}.
+\end{equation}
+For light load ($\bar i$ small),\[
+\boxed{\,\omega_m \quad \propto \quad D_{drive}\,}
+\]
+
+% Drive <-> Coast (Hi-Z)
+\paragraph{PWM in Drive-to-Coast (Hi-Z).}
+All transistors are OFF during coast; the winding current freewheels via diodes,
+so the effective $V_{\text{off}}\le 0$ (near $0$ at very low speed, moving toward
+$-(V_{cc}-2V_F)$ as current grows):
+\begin{equation}
+\overline{V_a} \approx D_{\text{drive}}\,V_{cc} + (1-D_{\text{drive}})\,V_{\text{off}},
+\qquad V_{\text{off}}\le 0,
+\end{equation}
+
+
+\begin{equation}
+\omega_m \approx \frac{D_{\text{drive}}\,V_{cc} + (1-D_{\text{drive}})\,V_{\text{off}} - R\,\bar i}{K\Phi}.
+\end{equation}\\
+At low speed, where $V_{\text{off}}\!\approx 0$, this again reduces to
+$\boxed{\omega_m \quad \propto \quad D_{\text{drive}}}$. The difference lies in the motor speed $\omega_m$ having an extra component in the numerator due to the presence of $V_{\text{off}}$ for nonzero speeds. For higher currents, $V_{\text{off}}<0$ in Drive-to-Coast, so the speed–duty curve is less linear than in Drive-to-Brake. This is an alternative way of explaining the previous Brake vs. Coast Dynamic in the Operating Modes description in Subsection \ref{ss: The H-Bridge for Motor Control}. \\
+
+\noindent In conclusion, \textbf{the PWM Signal} is what enables us to exert control on the DC Motors by varying how much power we give, and \textbf{the H-Bridge} enables us to switch between different Operating Modes driving the motor. These two components in unison are what allow the implementation of any control strategy more complex than simple On/Off Motor Operation.
+
+\subsubsection{DC Motors with fitted Rotary Encoders}
+
+\label{DC Motors + Encoders}
+
+\noindent The DFRobot \textbf{Micro DC geared motor} with encoder is  a motor with a $120:1$ gearbox and an
+\textbf{integrated quadrature encoder} that provides a resolution of 16 pulses per revolution at the motor shaft (before the gearbox), giving a
+maximum output at the motor shaft of $$16\text{[pulses/motor rev]}*120\text{[motor rev/output rev]} = 1920 \text{[pulses/output rev]}$$
+
+\noindent The rotary encoder has two channels, typically labeled \texttt{A,B}, which create binary waveforms as digital inputs to the $\mu C$. Based on which phase leads, the encoder recognizes the direcion of motor rotation.
+This motor is the go-to option for mobile robot projects such as this one. The copper output shaft, embedded thread, and reinforced connector greatly extend the motor's service
+life. A list of the Motor Operation Data and Physical Specifications is reported below:
+
+\begin{multicols}{2}
+\begin{itemize}
+    \item Gear ratio: 120:1
+    \item No-load speed @ 6V: 160 rpm
+    \item No-load speed @ 3V: 60 rpm
+    \item No-load current @ 6V: 0.17 A
+    \item No-load current @ 3V: 0.14 A
+    \item Max stall current: 2.8 A
+    \item Max stall torque: 0.8 kgf·cm
+    \item Rated torque: 0.2 kgf·cm
+    \item Encoder operating voltage: 4.5–7.5 V
+    \item Motor operating voltage: 3–7.5 V (rated voltage 6 V)
+    \item Operating ambient temperature: $-10^\circ\text{C}$ to $+60^\circ\text{C}$
+\end{itemize}
+\end{multicols}
+
+\noindent The Software-Side of Motor and Encoder Operation is shown in the following Subsection, since the way we interface with the two is primarily dependent on the Arduino Code Implemented in the Project.
+
+\subsection{Structural Design}
+
+\subsubsection{Vehicle Hub}
+This part of the project was fairly simple as we were provided with the Vehicle Body and only had to handle component placement on the Hub via proper space management. Due to time constraints we focused on obtaining a safe and functional placement, noting that there is more work that can be done in the visual and ergonomic aspect in this regard. A picture of the Hub, housing all the components mentioned in the previous Sections, together with an Ultrasonic Sensor + Servo Motor mechanism in front, to be reported later, can be seen in Figure \ref{fig:Vehicle Hub Snapshot}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.55\linewidth]{1. Media - Structural Design/Vehicle Hub.jpg}}
+    
+    
+
+    \caption{Snapshot of the Vehicle Hub with onboard Components}
+    \label{fig:Vehicle Hub Snapshot}
+\end{figure}
+
+\subsubsection{Additional Sensing \& Actuation for Obstacle Avoidance}
+
+In addition to the current electrical and mechanical configuration of the Trike, we add an Ultrasonic Sensor +  Servo Motor Mechanism to enable Obstacle Avoidance Control. On the Electrical side, their addition is fairly simple, by powering up both components, and:
+
+\begin{itemize}
+    \item Reading from the Ultrasonic Ranging Module \texttt{HC-SR04} for Sensing
+    \item Commanding the \texttt{SG90} Micro Servo Motor for Actuation 
+\end{itemize}
+
+The Mechanical side was fairly more involved, requiring some preliminary technical design using \textit{Onshape} before being fit onto the Vehicle Hub. A snapshot of this design procedure can be seen in Figure \ref{fig: Onshape Design}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.35\linewidth]{1. Media - Structural Design/3dprint.png}}
+    
+    
+
+    \caption{Snapshot of the Ultrasonic Sensor + Servo Motor Mechanism Design in \textit{Onshape}}
+    \label{fig: Onshape Design}
+\end{figure}
+
+
+\section{Trike Control Design}
+\label{s: Trike Control Design}
+
+In this section we present the strategy used to control the motors of the trike to a desired setpoint. Then, we will describe the logic and the implementation of the obstacle avoidance feature.
+
+\subsection{Motor Control Implementation}
+\label{sss: Motor Control Implementation}
+
+\noindent Looking at how each of the components described above interface with the Arduino $\mu C$ to achieve Motor Control, we show some relevant code snippets of a Script realizing Set-point tracking of positive and negative speeds using PID Control with Anti-Windup. The complete code from where these snippets are taken can be found in Section \ref{Arduino Code} of the Appendix. Before discussing the PI implementation, we will briefly present some functionalities that we implemented that were required to achieve motor control.
+
+\paragraph{H-Bridge Pin Interfacing:} This part configures the L298N Pins described in Subsection \ref{ss: The H-Bridge for Motor Control} to the $\mu C$. The enable pins A and B are connected to the 5V output of the Arduino board, meaning all four outputs are always enabled. The \texttt{setMotor();} function present in the last two commands will be defined later on; at this point, it is sufficient to say that this function contains the logic of the Operating Modes of the H-Bridge. 
+
+\begin{lstlisting}[language=C++]
+
+// --- Motor 1 pins ---
+
+const int IN1   = 11;   // 1A
+const int IN2   = 10;   // 2A
+
+// --- Motor 2 pins ---
+
+const int IN3   = 6;
+const int IN4   = 5;
+
+void setup() {
+  Serial.begin(9600);
+
+  //arduino outputs as H-bridge inputs
+  
+  //Motor 1:
+  pinMode(IN1,   OUTPUT);
+  pinMode(IN2,   OUTPUT);
+
+  //Motor 2:
+  pinMode(IN3,   OUTPUT);
+  pinMode(IN4,   OUTPUT);
+
+  // start stopped***
+  setMotor1(0.0);
+  setMotor2(0.0);
+}
+\end{lstlisting}
+\paragraph{H-Bridge Operating Modes:} The \texttt{setMotor();} function takes a normalized control input value $u \in\ [-1,1]$, and based on the chosen Operating Mode, converts its magnitude to a PWM value and changes its sign. Two functions are defined per motor, in case either of them needs individual changes due to possible physical variations:
+
+\begin{lstlisting}[language=C++]
+// value in [-1, 1] for Motor 1
+void setMotor1(float value) {
+  int pwm = (int)(fabs(value) * 255.0); // <-- 255 ~ FULL DCycle, 128 ~ 50% DCycle...
+  pwm = constrain(pwm, 0, 255);
+
+  if (value > 0) {         // forward
+    analogWrite(IN1, pwm);
+    digitalWrite(IN2, LOW);
+  } else {  // reverse
+    analogWrite(IN2, pwm);
+    digitalWrite(IN1, HIGH);
+  }
+}
+
+// value in [-1, 1] for Motor 2
+void setMotor2(float value) {
+  int pwm = (int)(fabs(value) * 255.0);
+  pwm = constrain(pwm, 0, 255);
+
+  if (value > 0) {         // forward
+    analogWrite(IN3, pwm);
+    digitalWrite(IN4, LOW);
+  } else {  // reverse
+    analogWrite(IN4,pwm);
+    digitalWrite(IN3, HIGH);
+  }
+}
+\end{lstlisting}
+
+\paragraph{Encoder Interfacing and Interrupt Routine:} This part shows how the rotary encoders are interfaced with the $\mu C$. It should be taken in account that, not any digital pin can take the encoder data as input. This may vary from the type of $\mu C$ and is important to be wired correctly. The \texttt{encoderISR();} functions are what implement phase detection reading to know the direction of motor rotation and are reported immediately after the main snippet.
+
+\begin{lstlisting}[language = C++]
+    // --- Motor 1 Encoders ---
+
+//this model is a quadrature/rotary encoder which determines 
+//direction of rotation based on which channel waveform leads the other
+
+const byte encA = 1;   // Channel A 
+const byte encB = 2;   // Channel B (interrupt)
+
+// --- Motor 2 Encoders ---
+
+const byte encA2 = 4;  //Channel A
+const byte encB2 = 3;  //Channel B (interrupt) 
+
+volatile long encoderCount = 0;  // Motor 1 encoder count (volatile for GPIO datalogging)
+volatile long encoderCount2 = 0; // Motor 2 encoder count
+
+void setup() {
+  // ...
+  pinMode(encA, INPUT_PULLUP);
+  pinMode(encB, INPUT_PULLUP);
+  pinMode(encA2, INPUT_PULLUP);
+  pinMode(encB2, INPUT_PULLUP);
+  
+  attachInterrupt(digitalPinToInterrupt(encB),  encoderISR,  FALLING);
+  attachInterrupt(digitalPinToInterrupt(encB2), encoderISR2, FALLING);
+
+  // start stopped***
+  setMotor1(0.0);
+  setMotor2(0.0);
+
+  noInterrupts();
+  encoderCount  = 0;
+  encoderCount2 = 0;
+  lastEnc1 = 0;
+  lastEnc2 = 0;
+  interrupts();
+}
+
+\end{lstlisting}
+
+\noindent And the Encoder Interrupt Service Routines (ISRs) are defined below:
+
+\begin{lstlisting}[language = C++]
+
+void encoderISR() {
+  // check A to know direction
+  if (digitalRead(encA)) encoderCount++;
+  else encoderCount--;
+}
+
+void encoderISR2() {
+  // check A to know direction
+  if (digitalRead(encA2)) encoderCount2++;
+  else encoderCount2--;
+}
+
+
+\end{lstlisting}
+
+
+\noindent Finally, the motor speed is read in rounds per minute from the encoder position data. Note that encoder counts must be read atomically, i.e., the encoder channel value must not be updated while it is being read. This is further explained in the code comments below:
+
+\begin{lstlisting}[language = C++]
+
+// --- Read encoder counts atomically ---
+//To read encoder counts atomically, you must use a mechanism to prevent a race
+//condition where the count is updated between the time the read operation begins
+//and ends. Here we do that using noInterrupts()~interrupts() delimiting
+
+noInterrupts();
+long enc1 = encoderCount;
+long enc2 = encoderCount2;
+interrupts();
+
+long delta1 = enc1 - lastEnc1;
+long delta2 = enc2 - lastEnc2;
+lastEnc1 = enc1;
+lastEnc2 = enc2;
+
+// ticks per second
+float ticksPerSec1 = delta1 / Ts;
+float ticksPerSec2 = delta2 / Ts;
+
+// convert to rpm
+float w1 = (ticksPerSec1 / TICKS_PER_REV) * 60.0;
+float w2 = (ticksPerSec2 / TICKS_PER_REV) * 60.0;
+
+
+\end{lstlisting}
+
+\paragraph{PI Control Design and Motor Control Loop:} This part defines \textit{the control strategy for constant setpoint tracking} using PI Gains; the gains were tuned and achieved a satisfactory control response in the simulation (depicted in Figure \ref{fig:tinkerCAD implementation}), however the tuning improvement was limited due to a very small Serial Logger memory buffer in the \textit{TinkerCAD} environment. Note also that \texttt{TICKS\_PER\_REV = 960.0} is an artifact value, and not the real Encoder CPR (Counts per Revolution). These gains were further optimized using other simulation environments and later, by testing them in the lab prototype itself. Finally, the inputs \texttt{u1, u2} produced by the control loop are passed to the previously defined \texttt{setMotor();} functions.
+
+\begin{lstlisting}[language = C++]
+
+// --- Control parameters ---
+const float Ts = 0.05;  // 50 ms control period
+const unsigned long Ts_ms = 50;
+const float TICKS_PER_REV = 960.0.0;   // <-- set this to the encoder's CPR/PPR)
+
+// desired speeds in rpm (sign convention: negative = forward as in your logs)
+float wref1 = 0; //right
+float wref2 = 0; //left
+
+// PI gains (to be tuned)
+float Kp1 = 0.005;
+float Ki1 = 0.05;
+float Kp2 = 0.005;
+float Ki2 = 0.05;
+
+// controller state
+float u1 = 0.0;  // control output for motor 1 in [-1,1]
+float u2 = 0.0;  // control output for motor 2 in [-1,1]
+float integ1 = 0.0;
+float integ2 = 0.0;
+
+void loop() {
+  unsigned long now = millis();
+  if (now - lastControlTime >= Ts_ms) {
+    lastControlTime += Ts_ms;
+
+    // ... read encoders, compute w1, w2 in rpm ...
+
+    // --- PI control for Motor 1 ---
+    // now wref1 is in rpm, w1 is in rpm
+    float e1 = wref1 - w1;
+    integ1 += e1 * Ts;
+
+    // simple anti-windup limit on integral
+    const float INTEG_LIMIT = 500.0;   // or ~1.0 / Ki1
+    if (integ1 > INTEG_LIMIT) integ1 = INTEG_LIMIT;
+    if (integ1 < -INTEG_LIMIT) integ1 = -INTEG_LIMIT;
+
+    u1 = Kp1 * e1 + Ki1 * integ1;
+
+    // --- PI control for Motor 2 ---
+    float e2 = wref2 - w2;
+    integ2 += e2 * Ts;
+
+    if (integ2 > INTEG_LIMIT) integ2 = INTEG_LIMIT;
+    if (integ2 < -INTEG_LIMIT) integ2 = -INTEG_LIMIT;
+
+    u2 = Kp2 * e2 + Ki2 * integ2;
+
+    // saturate control to [-1,1]
+    if (u1 > 1.0) u1 = 1.0;
+    if (u1 < -1.0) u1 = -1.0;
+    if (u2 > 1.0) u2 = 1.0;
+    if (u2 < -1.0) u2 = -1.0;
+
+    // apply control to motors (PWM generation)
+    setMotor1(u1);
+    setMotor2(u2);
+  }
+}   
+\end{lstlisting}
+
+\subsection{Obstacle Avoidance Implementation}
+\label{sss: Obstacle Avoidance Implementation}
+
+\noindent In this subsection we will discuss the logic and implementation of the obstacle avoidance goal. For this design task, two main functionalities were implemented:
+
+\begin{enumerate}
+    \item {Controlling the \texttt{SG90} Micro Servo Motor, which is mounted in front of the trike}
+    \item {Reading values from the Ultrasonic Ranging Module \texttt{HC-SR04} mounted on the servo motor, to be moved around to detect obstacles}
+\end{enumerate}
+
+\noindent Once these were implemented a simple logic, consisting of three cases, was implemented to avoid detected obstacles. The cases will be discussed in detail in the corresponding section.
+
+\paragraph{Configuration and Control of the Servo Motor:} To control the servo motor the \textit{PWM.h} library by Sam Knight was used. The servo motor works with a 20 $ms$ period, with 1 ms HIGH state resulting in a 0 degree turn and 2 ms HIGH state resulting in a 180 degrees turn. That should result in 500 $\mu$$s$ performing a 90 degree turn. However, in our case a 400 $\mu$$s$ input would result in a 90 degree turn to the left, while a 2200 $\mu$$s$ input would result in a 90 degree turn to the right. A 1300 $\mu$$s$ input centers the servo motor, aligning it with the trike direction. Below is the servo motor set up code:
+
+\begin{lstlisting}[language = C++]
+const int servoPin =9;
+PwmOut servo(servoPin);
+
+void setup() {
+  servo.begin(50.0, (float)1 / 20);
+  // ...
+  servo.pulseWidth_us(1300); //to center the motor
+  delay(1);
+}
+\end{lstlisting}
+
+\paragraph{Configuration of the Ultrasonic Sensor} A separate function was written to read data from the sensor, \textit{sonic()}. The working principle is, that the trigger pin should be high for at least 10 $\mu$$s$, hence the added delay. Afterwards, the in-built function \textit{pulseIn()} measures the duration for which the echo pin has been high. Finally the duration of the high signal is converted to a distance in centimeters, using specifications from the datasheet. The code implementation is shown below:
+
+\begin{lstlisting}[language = C++]
+
+int trigPin=8;
+int echoPin=7;
+
+float sonic(){
+
+  digitalWrite(trigPin, LOW);  
+  delayMicroseconds(2);  
+  digitalWrite(trigPin, HIGH);  
+  delayMicroseconds(10);  
+  digitalWrite(trigPin, LOW); 
+  int duration = pulseIn(echoPin, HIGH);  
+  float distance = (duration*.0343)/2;  //conversion to cm
+
+  return distance;
+}
+\end{lstlisting}
+
+\paragraph{Obstacle Avoidance Case Definitions and Implementations:} Using the data from the ultrasonic sensor we defined three cases:
+
+\begin{enumerate}
+    \item \textbf{Obstacle is less than 20 cm away:} The trike first comes to a stop. The servo motor turns left and we record the distance of the obstacle, then the servo turns right and we again record the distance. If both of the recorded distances are larger than 20, we choose the path of the longest uninterrupted length. If only one of them is, then we make the turn accordingly, right or left. If none of the paths are free, meaning the obstacle distances on both the right and left turn are less than 20 cm, we turn around.
+    \item \textbf{Obstacle is further away than 20 cm, but closer than 40 cm:} We keep moving forward at the previously set speed.
+    \item \textbf{Obstacle is further away than 40 cm:} We keep moving forward, but double the speed.
+\end{enumerate}
+
+\noindent For the first case, \textit{TurnRight(), TurnLeft()} and \textit{TurnAround()} were defined. To ensure we make a 90 or 180 degree turn we use a dummy variable \textit{timeturn} to record when we start turning and we keep the reference speed for turning for a set amount of time after that, we then set the reference speed for both motors to 0. This essentially stops the turn and 90 or 180 degrees depending on the case. Additionally, we make sure not to check the distance while the trike is turning. The above mentioned functions and case definitions can be seen below:
+
+\begin{lstlisting}[language = C++]
+
+float dist_right = 0;
+float dist_left = 0;
+float setdist = 20;
+int timerturn;
+
+
+void TurnRight(){
+  wref1 = speed2rpm(0.05);
+  wref2 = speed2rpm(-0.05);
+  timerturn=millis();
+}
+
+void TurnLeft(){
+  wref1 = speed2rpm(-0.05);
+  wref2 = speed2rpm(+0.05);
+  timerturn=millis();
+}
+
+void TurnAround(){
+  wref1 = speed2rpm(0.1);
+  wref2 = speed2rpm(-0.1);
+  timerturn=millis();
+}
+
+
+void loop() {
+  if (timerturn) {
+    if (millis() - timerturn > 4500) {
+      wref1 = 0;
+      wref2 = 0;
+      timerturn = 0;
+    }
+  }
+  
+  float distance_cm = sonic();
+  if (distance_cm > 40 && !timerturn) {
+    wref1 = speed2rpm(0.10);
+    wref2= speed2rpm(0.10);
+  }
+
+  if (distance_cm < 40 && distance_cm > setdist && !timerturn) {
+    wref1 = speed2rpm(0.05);
+    wref2= speed2rpm(0.05);
+  }
+
+  if (distance_cm < setdist && !timerturn) {
+    stop();
+    servo.pulseWidth_us(400);
+    delay(500);
+    dist_left = sonic();
+    servo.pulseWidth_us(2200);
+    delay(500);
+    dist_right = sonic();
+
+    if (dist_right > setdist && dist_left > setdist) {
+      if (dist_right >= dist_left) {
+        TurnRight();
+      } else {
+        TurnLeft();
+      }
+
+    } else if (dist_right > setdist) {
+      TurnRight();
+
+    } else if (dist_left > setdist) {
+      TurnLeft();
+
+    } else {
+      TurnAround();
+    }
+    servo.pulseWidth_us(1300);
+  }
+
+  ...//
+}
+
+\end{lstlisting}
+
+
+
+\section{Validation}
+
+During the Electrical and Mechanical implementation of the Trike, several difficulties were encountered during the process. While trying to build the components onboard of the Hub, wire management and pin configuration was a challenge. While trying to respect the initial schematics with the correct configuration, certain care needed to be taken in order to correctly connect the cables from the Arduino board to the H-bridge and also to the Motors. An extra Breadboard was used to correctly supply enough power and also to manage all the pin connections for possible changes in the project's hardware (adding other components to the mobile platform that could increase accuracy or for future development, such as incline/decline control, etc.).
+\newline\\
+With this part being taken care of, the next problem encountered was the power supply. With the use of the provided 9V batteries, the Trike's systems were consuming too much power, making the Battery wear off quickly. We tried changing the batteries from time to time, but as time went on, we realized that the Trike was not functioning as intended. The problem was that the DC motors were not functioning at full speed, meaning that the motors were not providing in the output the same values as they were in our code references. This problem was quickly solved by plugging the system to a power generator that was stronger than the batteries. For the presentation, we are using a stronger, 12V battery that can sustain all the Trike's actions and behaviors.\\
+\vspace{5mm}
+Even though the Implementation was a "bumpy road", for the correct behavior of the Trike (meaning the validation of the theoretical and software part), it was crucial to do some trial-and-error. With the implementation of the Servo Motor that drives the Ultrasonic Sensor left and right, we did multiple laboratory tests that were meant to ensure that the behavior of the mobile platform was as intended. We tinkered with the software configuration in order to maintain a robust behavior such as: 
+\begin{itemize}
+   
+    \item changing the degrees for the correct movement of the servo motor
+    \item testing with different values for the distance between the trike and certain objects
+    \item implementing auxiliary functions for better testing and easier calibration
+    \item testing with different objects on different altitudes or at different distances from the Trike
+\end{itemize}\\
+
+\noindent All these tasks were mandatory to validate the correct movement and logic of the Trike. Without this crucial part, the behavior of the trike would have not been calibrated, meaning that the goal of the Obstacle Avoidance of the mobile platform would not have been correctly achieved.
+
+\vspace{5mm}
+
+ \noindent In conclusion, this project served as a good basis for realizing an idea into a real prototype, namely through the three aforementioned phases this Report is written on. There are plenty of robustness improvements that can be made to improve the responsiveness of the Control objective, however this work serves as a good blueprint for exploring several driving and control strategies for a generic DC Motor Model, together with auxilliary capabilities that had to be achieved to make the Trike Vehicle fully functional.
+
+
+
+\newpage
+\appendix  % <-- switch to appendix mode
+\section{Arduino Code} 
+\label{Arduino Code}
+
+\begin{lstlisting}[language=C++]
+#include <pwm.h>
+
+// ----------------------- PIN DEFINITIONS --------------------
+
+// --- Motor 1 pins ---
+const int IN1 = 11;  // 1A
+const int IN2 = 10;  // 2A
+
+// --- Motor 2 pins ---
+const int IN3 = 6;
+const int IN4 = 5;
+
+// --- Motor 1 Encoders ---
+const byte encA = 1;  // Channel A (interrupt)
+const byte encB = 2;  // Channel B
+
+// --- Motor 2 Encoders ---
+const byte encA2 = 4;
+const byte encB2 = 3;
+
+// --- Ultrasonic Sensor ---
+int trigPin = 8;
+int echoPin = 7;
+
+// --- Servo ---
+const int servoPin = 9;
+PwmOut servo(servoPin);
+
+
+// -------------------- GLOBAL VARIABLES ----------------------
+
+volatile long encoderCount = 0;
+volatile long encoderCount2 = 0;
+
+// --- Control parameters ---
+const float Ts = 0.05;
+const unsigned long Ts_ms = 50;
+const float TICKS_PER_REV = 960.0;
+
+// desired speeds in rpm
+float wref1 = 0;
+float wref2 = 0;
+
+// PI gains
+float Kp1 = 0.005;
+float Ki1 = 0.05;
+float Kp2 = 0.005;
+float Ki2 = 0.05;
+
+// controller state
+float u1 = 0.0;
+float u2 = 0.0;
+float integ1 = 0.0;
+float integ2 = 0.0;
+
+// encoder history
+long lastEnc1 = 0;
+long lastEnc2 = 0;
+
+// navigation variables
+float dist_right = 0;
+float dist_left = 0;
+float setdist = 20;
+int timerturn;
+
+// timing
+unsigned long lastControlTime = 0;
+
+// robot geometry
+const float diameter = 0.065;
+
+// -------------------- UTILITY FUNCTIONS ---------------------
+
+float rpm2speed(float rpm) {
+  return rpm * 3.141 * diameter / 60;
+}
+
+float speed2rpm(float speed) {
+  return speed * 60 / (3.141 * diameter);
+}
+
+// ------------------- MOVEMENT COMMANDS ----------------------
+
+void TurnRight() {
+  wref1 = speed2rpm(0.05);
+  wref2 = speed2rpm(-0.05);
+  timerturn = millis();
+}
+
+void TurnLeft() {
+  wref1 = speed2rpm(-0.05);
+  wref2 = speed2rpm(+0.05);
+  timerturn = millis();
+}
+
+void TurnAround() {
+  wref1 = speed2rpm(0.1);
+  wref2 = speed2rpm(-0.1);
+  timerturn = millis();
+}
+
+// ----------------------- SETUP ------------------------------
+
+void setup() {
+  servo.begin(50.0, (float)1 / 20);
+  Serial.begin(9600);
+
+  pinMode(encA, INPUT_PULLUP);
+  pinMode(encB, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(encB), encoderISR, FALLING);
+
+  pinMode(encA2, INPUT_PULLUP);
+  pinMode(encB2, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(encB2), encoderISR2, FALLING);
+
+  setMotor1(0.0);
+  setMotor2(0.0);
+
+  noInterrupts();
+  encoderCount = 0;
+  encoderCount2 = 0;
+  lastEnc1 = 0;
+  lastEnc2 = 0;
+  interrupts();
+
+  lastControlTime = millis();
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  servo.pulseWidth_us(1300);
+  delay(1);
+}
+
+// ---------------- ULTRASONIC FUNCTION -----------------------
+
+float sonic() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  int duration = pulseIn(echoPin, HIGH);
+  float distance = (duration * .0343) / 2;
+  return distance;
+}
+
+// ------------------------- LOOP -----------------------------
+
+void loop() {
+  if (timerturn) {
+    if (millis() - timerturn > 4500) {
+      wref1 = 0;
+      wref2 = 0;
+      timerturn = 0;
+    }
+  }
+
+  float distance_cm = sonic();
+
+  if (distance_cm > 40 && !timerturn) {
+    wref1 = speed2rpm(0.10);
+    wref2 = speed2rpm(0.10);
+  }
+
+  if (distance_cm < 40 && distance_cm > setdist && !timerturn) {
+    wref1 = speed2rpm(0.05);
+    wref2 = speed2rpm(0.05);
+  }
+
+  if (distance_cm < setdist && !timerturn) {
+    stop();
+
+    servo.pulseWidth_us(400);
+    delay(500);
+    dist_left = sonic();
+
+    servo.pulseWidth_us(2200);
+    delay(500);
+    dist_right = sonic();
+
+    if (dist_right > setdist && dist_left > setdist) {
+      if (dist_right >= dist_left) {
+        TurnRight();
+      } else {
+        TurnLeft();
+      }
+    } else if (dist_right > setdist) {
+      TurnRight();
+    } else if (dist_left > setdist) {
+      TurnLeft();
+    } else {
+      TurnAround();
+    }
+
+    servo.pulseWidth_us(1300);
+  }
+
+  unsigned long now = millis();
+  if (now - lastControlTime >= Ts_ms) {
+
+    lastControlTime += Ts_ms;
+
+    noInterrupts();
+    long enc1 = encoderCount;
+    long enc2 = encoderCount2;
+    interrupts();
+
+    long delta1 = enc1 - lastEnc1;
+    long delta2 = enc2 - lastEnc2;
+    lastEnc1 = enc1;
+    lastEnc2 = enc2;
+
+    float ticksPerSec1 = delta1 / Ts;
+    float ticksPerSec2 = delta2 / Ts;
+
+    float w1 = (ticksPerSec1 / TICKS_PER_REV) * 60;
+    float w2 = (ticksPerSec2 / TICKS_PER_REV) * 60;
+
+    float e1 = wref1 - w1;
+    integ1 += e1 * Ts;
+
+    float e2 = wref2 - w2;
+    integ2 += e2 * Ts;
+
+    const float INTEG_LIMIT = 100;
+    integ1 = constrain(integ1, -INTEG_LIMIT, INTEG_LIMIT);
+    integ2 = constrain(integ2, -INTEG_LIMIT, INTEG_LIMIT);
+
+    u1 = constrain(Kp1 * e1 + Ki1 * integ1, -1.0, 1.0);
+    u2 = constrain(Kp2 * e2 + Ki2 * integ2, -1.0, 1.0);
+
+    setMotor1(u1);
+    setMotor2(u2);
+  }
+}
+
+// ------------------ MOTOR CONTROL ---------------------------
+
+void setMotor1(float value) {
+  int pwm = constrain((int)(fabs(value) * 255.0), 0, 255);
+
+  if (value > 0) {
+    analogWrite(IN1, pwm);
+    digitalWrite(IN2, LOW);
+  } else {
+    analogWrite(IN2, pwm);
+    digitalWrite(IN1, LOW);
+  }
+}
+
+void setMotor2(float value) {
+  int pwm = constrain((int)(fabs(value) * 255.0), 0, 255);
+
+  if (value > 0) {
+    analogWrite(IN3, pwm);
+    digitalWrite(IN4, LOW);
+  } else {
+    analogWrite(IN4, pwm);
+    digitalWrite(IN3, LOW);
+  }
+}
+
+void stop() {
+  wref1 = 0;
+  wref2 = 0;
+  setMotor1(0);
+  setMotor2(0);
+}
+
+// ------------------ ENCODER ISRs ----------------------------
+
+void encoderISR() {
+  if (digitalRead(encA)) encoderCount++;
+  else encoderCount--;
+}
+
+void encoderISR2() {
+  if (digitalRead(encA2)) encoderCount2++;
+  else encoderCount2--;
+}
+\end{lstlisting}
+
+
+\section{Schematics} 
+
+\subsection{Components and their Datasheets}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c}
+        Name & Description \\
+        \hline
+        Arduino® UNO R4 WiFi \attachfile{datasheets/ABX00087datasheet.pdf} & Arduino $\mu C$\\
+         FIT0450 \attachfile{datasheets/FIT0450.pdf} & DC Motor with Encoder\\
+         HCSR04 \attachfile{datasheets/HCSR04.pdf} & Ultrasonic Sensor\\
+         L298N Shield \attachfile{datasheets/L298N Motor Driver.pdf} and Chip on shield L298(N) \attachfile{datasheets/l298.pdf}& H-Bridge\\
+         SG90 \attachfile{datasheets/SG90-datasheet.pdf}& Servo Motor
+    \end{tabular}
+    \caption{Double-Click on the Yellow Board Pins to open each Component's Datasheet}
+    \label{tab:my_label}
+\end{table}
+
+\includepdf[
+  pages=1,
+  pagecommand={
+    \subsection{Motor Control Circuit Schematic}
+    \textbf{Note:} The Pin Configurations in this schematic do not coincide with those in the final project, which is realized with the code reported in Section \ref{s: Trike Control Design}. The wiring logic is however identical, with the only difference being in the pin numbers.
+    \label{ss:motor-control-schematic}
+  }
+]{Lumi - Motor Control.pdf}
+
+
+
+\label{LastPage}
+\section{Video Recording of Obstacle Avoidance Functionality: ~\href{https://drive.google.com/file/d/1Pylqg2a0ZuK79fzF2RPNgpx8B7ZdKqLH/view?usp=drive_link}{\faVideo}}
+
+
+\end{document}  
+
+
+
+
+ 
